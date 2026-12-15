@@ -281,6 +281,7 @@ void HNL_Lepton_ChargeFlip::executeEventFromParameter(AnalyzerParameter param){
 	    cout << _jentry << "ElectronColl.at(i).InvPt(ShiftValue) = " << ElectronColl.at(i).InvPt(ShiftValue) << endl;
 	    cout << _jentry << "ElectronColl.at(i).InvPt() = " << ElectronColl.at(i).InvPt() << endl;
 	  }
+
 	  if(abs(ElectronColl.at(i).scEta())<0.4) FillHist(param.Name+"/CFRate/"+Method+"/EtaRegionBB1_"+icf,ElectronColl.at(i).InvPt(ShiftValue), EvWeight, nbins_invpt, invptbins,"#pT^{-1}");
 	  else if(abs(ElectronColl.at(i).scEta())<0.8) FillHist(param.Name+"/CFRate/"+Method+"/EtaRegionBB2_"+icf,ElectronColl.at(i).InvPt(ShiftValue), EvWeight, nbins_invpt, invptbins,"#pT^{-1}");
 	  if(abs(ElectronColl.at(i).scEta())<0.8)       FillHist(param.Name+"/CFRate/"+Method+"/EtaRegion1_"+icf,ElectronColl.at(i).InvPt(ShiftValue), EvWeight, nbins_invpt, invptbins,"#pT^{-1}");
@@ -290,8 +291,9 @@ void HNL_Lepton_ChargeFlip::executeEventFromParameter(AnalyzerParameter param){
 	  else if(abs(ElectronColl.at(i).scEta())<1.8)  FillHist(param.Name+"/CFRate/"+Method+"/EtaRegion5_"+icf,ElectronColl.at(i).InvPt(ShiftValue), EvWeight, nbins_invpt, invptbins,"#pT^{-1}");
 	  else if(abs(ElectronColl.at(i).scEta())<2.2)  FillHist(param.Name+"/CFRate/"+Method+"/EtaRegion6_"+icf,ElectronColl.at(i).InvPt(ShiftValue), EvWeight, nbins_invpt, invptbins,"#pT^{-1}");
 	  else FillHist(param.Name+"/CFRate/"+Method+"/EtaRegion7_"+icf,ElectronColl.at(i).InvPt(ShiftValue), EvWeight, nbins_invpt, invptbins,"#pT^{-1}");
+
+	  FillHist(param.Name+"/CFRate_Nvtx/"+Method + "/"+icf, nPV, EvWeight, 100, 0, 100,"scEta");
 	  
-	  	  
 	  //// Pt Inclusive
 	  FillHist(param.Name+"/CFRateInv/"+Method + "/" +icf, ElectronColl.at(i).InvPt(ShiftValue), EvWeight, nbins_invpt, invptbins,"#pT^{-1}");
 	  FillHist(param.Name+"/CFRateInv/"+Method + "/FineBinning_" +icf, ElectronColl.at(i).InvPt(ShiftValue), EvWeight, 500, 0., 1.,"#pT^{-1}");

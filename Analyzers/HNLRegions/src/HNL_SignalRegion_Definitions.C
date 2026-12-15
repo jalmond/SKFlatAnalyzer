@@ -251,7 +251,10 @@ void HNL_RegionDefinitions::RunAllSignalRegions(HNL_LeptonCore::ChargeType qq,
       FillFakeWeightHist(param.Name+"/FakeWeight", LepsT,param, weight_channel);
 
     }
-   
+    else   if(RunFake&& RunConv){
+      /// Checking Conv Fake overlap
+      weight_channel *= GetFakeWeight(LepsT, param);
+    }
 
     if (!PassTriggerSelection(dilep_channel, ev, LepsT,param.TriggerSelection)) {
       if(dilep_channel==MuMu){
@@ -289,7 +292,7 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
   
   TString channel_string = GetChannelString(channel);
 
-  HNL_LeptonCore::SearchRegion LimitRegionR1,LimitRegionR2,LimitRegionR3,LimitRegionsBDTR3;
+  HNL_LeptonCore::SearchRegion LimitRegionR1,LimitRegionR2,LimitRegionR3,LimitRegionsBDTR3,LimitRegionR3L;
 
   HNL_LeptonCore::SearchRegion LimitRegionsInvMETR1 = HNL_LeptonCore::MuonInvMETCR1;
   HNL_LeptonCore::SearchRegion LimitRegionsInvBJetR1 = HNL_LeptonCore::MuonInvBJetCR1;
@@ -297,6 +300,8 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
   HNL_LeptonCore::SearchRegion LimitRegionsInvBJetR2 = HNL_LeptonCore::MuonInvBJetCR2;
   HNL_LeptonCore::SearchRegion LimitRegionsInvMETR3 = HNL_LeptonCore::MuonInvMETCR3;
   HNL_LeptonCore::SearchRegion LimitRegionsInvBJetR3 = HNL_LeptonCore::MuonInvBJetCR3;
+  HNL_LeptonCore::SearchRegion LimitRegionsInvMETR3L = HNL_LeptonCore::MuonInvMETCR3L;
+  HNL_LeptonCore::SearchRegion LimitRegionsInvBJetR3L = HNL_LeptonCore::MuonInvBJetCR3L;
   HNL_LeptonCore::SearchRegion LimitRegionsInvMETBDTR3 = HNL_LeptonCore::MuonInvMETCR3BDT;
   HNL_LeptonCore::SearchRegion LimitRegionsInvBJetBDTR3 = HNL_LeptonCore::MuonInvBJetCR3BDT;
 
@@ -318,19 +323,22 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
     /// Remove now LimitRegions and LimitRegionsBDT which merged SR1/2/3 into one plot as SRs can have different bin numbers per mass/era 
     LimitRegionR1  = HNL_LeptonCore::MuonSR1;
     LimitRegionR2  = HNL_LeptonCore::MuonSR2;    
-    LimitRegionR3  = HNL_LeptonCore::MuonSR3;    
+    LimitRegionR3  = HNL_LeptonCore::MuonSR3;
+    LimitRegionR3L  = HNL_LeptonCore::MuonSR3L;
     LimitRegionsBDTR3 = HNL_LeptonCore::MuonSR3BDT;
     
     if (channel == EE) {
       LimitRegionR1  = HNL_LeptonCore::ElectronSR1;
       LimitRegionR2  = HNL_LeptonCore::ElectronSR2;
       LimitRegionR3  = HNL_LeptonCore::ElectronSR3;
+      LimitRegionR3L  = HNL_LeptonCore::ElectronSR3L;
       LimitRegionsBDTR3 = HNL_LeptonCore::ElectronSR3BDT;
     }
     if (channel == EMu) {
       LimitRegionR1  = HNL_LeptonCore::ElectronMuonSR1;
       LimitRegionR2  = HNL_LeptonCore::ElectronMuonSR2;
       LimitRegionR3  = HNL_LeptonCore::ElectronMuonSR3;
+      LimitRegionR3L  = HNL_LeptonCore::ElectronMuonSR3L;
       LimitRegionsBDTR3 = HNL_LeptonCore::ElectronMuonSR3BDT;
     }
   }
@@ -340,6 +348,7 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
     LimitRegionR1  = HNL_LeptonCore::MuonCR1;
     LimitRegionR2  = HNL_LeptonCore::MuonCR2;
     LimitRegionR3  = HNL_LeptonCore::MuonCR3;
+    LimitRegionR3L = HNL_LeptonCore::MuonCR3L;
     LimitRegionsBDTR3 = HNL_LeptonCore::MuonCR3BDT;
 
     LimitRegionsInvMETR1 = HNL_LeptonCore::MuonInvMETCR1;
@@ -348,6 +357,11 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
     LimitRegionsInvBJetR2 = HNL_LeptonCore::MuonInvBJetCR2;
     LimitRegionsInvMETR3 = HNL_LeptonCore::MuonInvMETCR3;
     LimitRegionsInvBJetR3 = HNL_LeptonCore::MuonInvBJetCR3;
+
+    LimitRegionsInvMETR3L = HNL_LeptonCore::MuonInvMETCR3L;
+    LimitRegionsInvBJetR3L = HNL_LeptonCore::MuonInvBJetCR3L;
+
+    
     LimitRegionsInvMETBDTR3 = HNL_LeptonCore::MuonInvMETCR3BDT;
     LimitRegionsInvBJetBDTR3 = HNL_LeptonCore::MuonInvBJetCR3BDT;
 
@@ -356,6 +370,7 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
       LimitRegionR1  = HNL_LeptonCore::ElectronCR1;
       LimitRegionR2  = HNL_LeptonCore::ElectronCR2;
       LimitRegionR3  = HNL_LeptonCore::ElectronCR3;
+      LimitRegionR3L  = HNL_LeptonCore::ElectronCR3L;
       LimitRegionsBDTR3 = HNL_LeptonCore::ElectronCR3BDT;
 
 
@@ -365,7 +380,11 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
       LimitRegionsInvBJetR2 = HNL_LeptonCore::ElectronInvBJetCR2;
       LimitRegionsInvMETR3 = HNL_LeptonCore::ElectronInvMETCR3;
       LimitRegionsInvBJetR3 = HNL_LeptonCore::ElectronInvBJetCR3;
+      
+      LimitRegionsInvMETR3L = HNL_LeptonCore::ElectronInvMETCR3L;
+      LimitRegionsInvBJetR3L = HNL_LeptonCore::ElectronInvBJetCR3L;
 
+      
       LimitRegionsInvMETBDTR3 = HNL_LeptonCore::ElectronInvMETCR3BDT;
       LimitRegionsInvBJetBDTR3 = HNL_LeptonCore::ElectronInvBJetCR3BDT;
 
@@ -375,6 +394,7 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
       LimitRegionR1  = HNL_LeptonCore::ElectronMuonCR1;
       LimitRegionR2  = HNL_LeptonCore::ElectronMuonCR2;
       LimitRegionR3  = HNL_LeptonCore::ElectronMuonCR3;
+      LimitRegionR3L  = HNL_LeptonCore::ElectronMuonCR3L;
       LimitRegionsBDTR3 = HNL_LeptonCore::ElectronMuonCR3BDT;
 
 
@@ -385,6 +405,9 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
       LimitRegionsInvMETR3 = HNL_LeptonCore::ElectronMuonInvMETCR3;
       LimitRegionsInvBJetR3 = HNL_LeptonCore::ElectronMuonInvBJetCR3;
 
+      LimitRegionsInvMETR3L = HNL_LeptonCore::ElectronMuonInvMETCR3L;
+      LimitRegionsInvBJetR3L = HNL_LeptonCore::ElectronMuonInvBJetCR3L;
+      
       LimitRegionsInvMETBDTR3 = HNL_LeptonCore::ElectronMuonInvMETCR3BDT;
       LimitRegionsInvBJetBDTR3 = HNL_LeptonCore::ElectronMuonInvBJetCR3BDT;
 
@@ -498,6 +521,23 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
 	      << std::endl;
     
     
+    //// Fill a default mass binning                                                                                                                                                                                                                                        
+    TString RegionBinGlobal= RunSignalRegionAK8String (IsSR, "0",0,false, channel,qq, LepsT, LepsV, TauColl,
+						    JetColl, AK8_JetColl,B_JetColl,B_JetColl_CR,
+						    ev, METv ,param,weight_reg) ;
+    if( RegionBinGlobal != "false") {
+      
+      if(IsSR){
+	FillLimitInput(LimitRegionR1, weight_reg,   RegionBinGlobal,  "LimitExtraction/"+param.Name,"SR1_"+channel_string,channel_string);
+      }
+      else{
+	
+	FillLimitInput(LimitRegionR1, weight_reg,   RegionBinGlobal,  "LimitExtraction/"+param.Name,"CR1_"+channel_string,channel_string);
+	if(B_JetColl_CR.size() == 1)       FillLimitInput(LimitRegionsInvBJetR1, weight_reg*param.w.btagSF_tight/param.w.btagSF,   RegionBinGlobal+"_InvBJet",  "LimitExtraction/"+param.Name,"CR1_"+channel_string,channel_string);
+	else if(B_JetColl.size()==0) FillLimitInput(LimitRegionsInvMETR1, weight_reg,   RegionBinGlobal+"_InvMET",  "LimitExtraction/"+param.Name,"CR1_"+channel_string,channel_string);
+      }
+    }
+    
     for (const auto& grp : mass_groups) {
       const int ref_mass = grp.ref_mass;
       const auto& masses = grp.masses;
@@ -521,7 +561,8 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
 	
 	continue;
       }
-            
+
+      
       // --- For signal samples, restrict to allowed mass range(s) ---
       // We assume sample names contain exact tokens like "M500_private".
       bool inSignalRange = true;
@@ -543,6 +584,8 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
 	if (!inSignalRange) continue;
       }
 
+
+      
       
       TString RegionBin= RunSignalRegionAK8String (IsSR, TString::Format("%d", ref_mass),0,sr1_fill_plot, channel,qq, LepsT, LepsV, TauColl, 
 						   JetColl, AK8_JetColl,B_JetColl,B_JetColl_CR,
@@ -620,14 +663,14 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
       if(IsSR) {
 	FillLimitInput(LimitRegionR2, weight_reg, RegionBin,  "LimitExtraction/"+param.Name,"SR2",channel_string);
 
-	std::cout << "[DEBUG] RunAllSignalRegions called" << std::endl;
-	std::cout << "  Event ev         = " << event << std::endl;
-	std::cout << "  MET pt           = " << METv.Pt() << std::endl;
-	std::cout << "  weight_ll        = " << weight_reg << std::endl;
-	std::cout << "Event  " << event << " param.GetSystType() = " << param.GetSystType()  << " channel " << GetChannelString(channel) << " weight = " << weight_reg<< endl;
+	//std::cout << "[DEBUG] RunAllSignalRegions called" << std::endl;
+	//std::cout << "  Event ev         = " << event << std::endl;
+	//std::cout << "  MET pt           = " << METv.Pt() << std::endl;
+	//std::cout << "  weight_ll        = " << weight_reg << std::endl;
+	//std::cout << "Event  " << event << " param.GetSystType() = " << param.GetSystType()  << " channel " << GetChannelString(channel) << " weight = " << weight_reg<< endl;
 	for(auto ilep : LepsT) cout << "Lepton pt " << ilep->Pt() << endl;
 	Particle ll =  (*LepsT[0]) + (*LepsT[1]);
-	std::cout << "  mll = " << ll.M() << endl;
+	//std::cout << "  mll = " << ll.M() << endl;
 	
 	/// Use an alternative binning
 	//TString RegionBinAlt = GetSingleBinnedWWString(LepsT[0]->HTOverPt(),ll_dphi);
@@ -685,11 +728,14 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
 		if(iversion == "V3") bin_criteria = {"StrictBin","Strict_10_Bin", "Strict_15_Bin", "Strict_20_Bin"};
 		if(iversion == "V4") bin_criteria = {"Strict_10_Bin", "Strict_15_Bin", "Strict_20_Bin"};
 	      }
-	      else bin_criteria = {"Strict_15_Bin"};
+	      else bin_criteria = {"Strict_10_Bin", "Strict_15_Bin", "Strict_20_Bin","Non_opt_15_Bin"};
 
 	    } else {
 	      bin_criteria = {""};
 	    }
+
+
+	    
 	    for(auto ibinning : bin_criteria){
 
 	      // Only run BDT for version in BDTVersions_to_run 	  
@@ -706,7 +752,10 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
 	      if(imapHP.first.Contains(SampleMass+"_"+channel_string+"_"+TString(iversion))){
 		
 		TString RegBDT = RunSignalRegionAK4StringBDT(IsSR,SampleMass , iversion, ibinning,  imapHP.second.first, imapHP.second.second, channel,qq, LepsT, JetColl, VBF_JetColl, B_JetColl,B_JetColl_CR, ev, METv ,param,weight_reg);
-		
+
+
+		TString bin_key = "SR3BDT_"+channel_string+"_"+SampleMass+"_"+iversion+"_"+ibinning;
+		if(ibinning == "Non_opt_15_Bin") bin_key	= "SR3BDT_"+channel_string+"_"+iversion+"_"+ibinning;
 		if(RegBDT != "false"){
 		  
 		  //// iversion now added to direrctory structure
@@ -714,7 +763,7 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
 				 weight_reg,
 				 RegBDT,
 				 "LimitExtractionBDT/"+param.Name+"_"+iversion+"_"+ibinning+"/M"+SampleMass,
-				 "SR3BDT_"+channel_string+"_"+SampleMass+"_"+iversion+"_"+ibinning,
+				 bin_key,
 				 channel_string);
 		  
 		  
@@ -740,6 +789,22 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
 	}
       }
 
+      ///// Apply SR3L Cut based
+
+      RegionBin  = RunSignalRegionAK4StringLowMass (IsSR,channel,qq, LepsT, LepsV, TauColl, JetColl, AK8_JetColl, B_JetColl,B_JetColl_CR, ev, METv ,param,weight_reg);
+      if(RegionBin != "false") {
+	
+        if(IsSR) FillLimitInput(LimitRegionR3L, weight_reg, RegionBin,  "LimitExtraction/"+param.Name,"SR3L",channel_string);
+        else{
+          FillLimitInput(LimitRegionR3L, weight_reg, RegionBin,  "LimitExtraction/"+param.Name,"CR3L",channel_string);
+
+          if(B_JetColl_CR.size() == 1)       FillLimitInput(LimitRegionsInvBJetR3L, weight_reg*param.w.btagSF_tight/param.w.btagSF, RegionBin,  "LimitExtraction/"+param.Name,"CR3L",channel_string);
+          else    if(B_JetColl.size() == 0)   FillLimitInput(LimitRegionsInvMETR3L, weight_reg, RegionBin,  "LimitExtraction/"+param.Name,"CR3L",channel_string);
+        }
+      }      
+      ////// END SR3L Cut Based
+
+      
       if(IsSR&&SSWWVeto) return;
       
       RegionBin  = RunSignalRegionAK4String (IsSR,channel,qq, LepsT, LepsV, TauColl, JetColl, AK8_JetColl, B_JetColl,B_JetColl_CR, ev, METv ,param,weight_reg);
@@ -753,8 +818,8 @@ void   HNL_RegionDefinitions::RunMainRegionCode(bool IsSR,HNL_LeptonCore::Channe
 	  if(IsSR&&param.IsCentral()) Fill_RegionPlots(param,"AllSR" , TauColl, JetColl, AK8_JetColl, LepsT,  METv, nPV, weight_reg);
 	}
 	
-	if(IsSR) FillCutflow(HNL_LeptonCore::ChannelDepSR3HM, weight_reg, channel_string +"_SR3",param);
-	else  FillCutflow(HNL_LeptonCore::ChannelDepCR3HM, weight_reg, channel_string +"_CR3",param)  ;
+	if(IsSR) FillCutflow(HNL_LeptonCore::ChannelDepSR3H, weight_reg, channel_string +"_SR3",param);
+	else  FillCutflow(HNL_LeptonCore::ChannelDepCR3H, weight_reg, channel_string +"_CR3",param)  ;
 	
 	if(IsSR) FillCutflow(HNL_LeptonCore::SRHighMass, weight_reg, "SR3_HighMass",param);
 
@@ -1238,7 +1303,7 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
   if(HasFlag("SSDilepBDT") && !HasFlag("RunSyst")) isBDTVar = true;
 
   float MVAvalueIncl = EvaluateEventMVA(mN, "Incl", version, NCut, NTree, channel, LepTColl, ev, METv, param, w, isBDTVar); // true : fill MVA variables
-  float MVAvalueM100 = 0., MVAvalueM125 = 0., MVAvalueM150 = 0., MVAvalueM200 = 0., MVAvalueM250 = 0., MVAvalueM300 = 0., MVAvalueM400 = 0., MVAvalueM500 = 0.;
+  float MVAvalueM100 = 0., MVAvalueM125 = 0., MVAvalueM150 = 0., MVAvalueM200 = 0., MVAvalueM250 = 0., MVAvalueM300 = 0., MVAvalueM350 = 0., MVAvalueM400 = 0., MVAvalueM450 = 0., MVAvalueM500 = 0.;
 
   vector<Tau> TauColl;
 
@@ -1258,7 +1323,9 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
           MVAvalueM200 = EvaluateEventMVA("200", "Incl", version, "400", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM250 = EvaluateEventMVA("250", "Incl", version, "250", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM300 = EvaluateEventMVA("300", "Incl", version, "400", "1000", channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM350 = EvaluateEventMVA("350", "Incl", version, "200", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM400 = EvaluateEventMVA("400", "Incl", version, "250", "850",  channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM450 = EvaluateEventMVA("450", "Incl", version, "150", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM500 = EvaluateEventMVA("500", "Incl", version, "150", "1000", channel, LepTColl, ev, METv, param, w, false);
         }
         if(channel == EE){
@@ -1268,7 +1335,9 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
           MVAvalueM200 = EvaluateEventMVA("200", "Incl", version, "100", "700",  channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM250 = EvaluateEventMVA("250", "Incl", version, "100", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM300 = EvaluateEventMVA("300", "Incl", version, "200", "1000", channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM350 = EvaluateEventMVA("350", "Incl", version, "400", "850",  channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM400 = EvaluateEventMVA("400", "Incl", version, "150", "700",  channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM450 = EvaluateEventMVA("450", "Incl", version, "100", "850",  channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM500 = EvaluateEventMVA("500", "Incl", version, "100", "1000", channel, LepTColl, ev, METv, param, w, false);
         }
         if(channel == EMu){
@@ -1278,7 +1347,9 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
           MVAvalueM200 = EvaluateEventMVA("200", "Incl", version, "200", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM250 = EvaluateEventMVA("250", "Incl", version, "100", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM300 = EvaluateEventMVA("300", "Incl", version, "100", "1000", channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM350 = EvaluateEventMVA("350", "Incl", version, "250", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM400 = EvaluateEventMVA("400", "Incl", version, "250", "1000", channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM450 = EvaluateEventMVA("450", "Incl", version, "100", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM500 = EvaluateEventMVA("500", "Incl", version, "150", "1000", channel, LepTColl, ev, METv, param, w, false);
         }
       }
@@ -1290,7 +1361,9 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M200_"+version, MVAvalueM200, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M250_"+version, MVAvalueM250, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M300_"+version, MVAvalueM300, w, 400, -1., 1.);
+        FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M350_"+version, MVAvalueM350, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M400_"+version, MVAvalueM400, w, 400, -1., 1.);
+        FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M450_"+version, MVAvalueM350, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M500_"+version, MVAvalueM500, w, 400, -1., 1.); 
       }
 
@@ -1320,9 +1393,17 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
     
   //// Check Binnings in HNL_LeptonCore_BDT.C 
   if(ApplyForSR) {
-    if(channel == MuMu) SetBinningBDT(GetChannelString(channel), mN,RegionTag,  RegionTag+"_"+GetChannelString(channel)+"_"+mN +"_"+version+"_"+Binning ,  BDTLimitBinsMu);
-    if(channel == EE)   SetBinningBDT(GetChannelString(channel), mN,RegionTag,  RegionTag+ "_"+GetChannelString(channel)+"_"+mN +"_"+version+"_"+Binning ,  BDTLimitBinsEl);
-    if(channel == EMu)  SetBinningBDT(GetChannelString(channel), mN,RegionTag,  RegionTag+ "_"+GetChannelString(channel)+"_"+mN +"_"+version+"_"+Binning,  BDTLimitBinsEMu);
+    if(Binning == "Non_opt_15_Bin"){
+      /// for Non optimised binning no need to add mN to string
+      if(channel == MuMu) SetBinningBDT(GetChannelString(channel), mN,RegionTag,  RegionTag+"_"+GetChannelString(channel)+"_"+version+"_"+Binning ,  BDTLimitBinsMu);
+      if(channel == EE)   SetBinningBDT(GetChannelString(channel), mN,RegionTag,  RegionTag+ "_"+GetChannelString(channel)+"_"+version+"_"+Binning ,  BDTLimitBinsEl);
+      if(channel == EMu)  SetBinningBDT(GetChannelString(channel), mN,RegionTag,  RegionTag+ "_"+GetChannelString(channel)+"_"+version+"_"+Binning,  BDTLimitBinsEMu);
+    }
+    else{
+      if(channel == MuMu) SetBinningBDT(GetChannelString(channel), mN,RegionTag,  RegionTag+"_"+GetChannelString(channel)+"_"+mN +"_"+version+"_"+Binning ,  BDTLimitBinsMu);
+      if(channel == EE)   SetBinningBDT(GetChannelString(channel), mN,RegionTag,  RegionTag+ "_"+GetChannelString(channel)+"_"+mN +"_"+version+"_"+Binning ,  BDTLimitBinsEl);
+      if(channel == EMu)  SetBinningBDT(GetChannelString(channel), mN,RegionTag,  RegionTag+ "_"+GetChannelString(channel)+"_"+mN +"_"+version+"_"+Binning,  BDTLimitBinsEMu);
+    }
   }
   else {
 
@@ -1364,6 +1445,81 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
 
   return "true";
 }
+
+
+TString HNL_RegionDefinitions::RunSignalRegionAK4StringLowMass(bool ApplyForSR,HNL_LeptonCore::Channel channel, HNL_LeptonCore::ChargeType qq ,std::vector<Lepton *>& leps, std::vector<Lepton *>& leps_veto ,  std::vector<Tau>& TauColl,std::vector<Jet>& JetColl, std::vector<FatJet>&  AK8_JetColl, std::vector<Jet>& B_JetColl, std::vector<Jet>& B_JetColl_CR, Event& ev, Particle& METv, AnalyzerParameter& param,  float w){
+
+  double met_cut     = 15. ;
+  double met2_st     = ev.MET2ST();
+  bool PassHMMet     = ApplyForSR ? (met2_st < met_cut) :  (met2_st > met_cut);
+  bool PassBJetMVeto = ApplyForSR ? (B_JetColl.size()==0) : (B_JetColl_CR.size() == 1);
+
+  bool PassRegionReq = ApplyForSR ? (PassHMMet && PassBJetMVeto) :  ((PassHMMet &&B_JetColl.size()==0)|| (PassBJetMVeto)) ;
+
+  TString RegionTag                = ApplyForSR ? "SR3L" : "CR3L";
+  if(!CheckLeptonFlavourForChannel(channel, leps)) return "false";
+
+  if (leps_veto.size() != 2) return "false";
+
+  Particle ll =  (*leps[0]) + (*leps[1]);
+  if (channel==EE  && (fabs(ll.M()-M_Z) < M_ZWINDOW_VETO)) {
+    return "false";
+  }
+
+  if(!PassRegionReq) return "false";
+
+
+  double targetMass = 80.4;
+  double bestDiff = std::numeric_limits<double>::infinity();
+  int bestI = -1;
+  int bestJ = -1;
+  for (size_t i = 0; i < JetColl.size(); ++i) {
+    for (size_t j = i + 1; j < JetColl.size(); ++j) {
+      double dijetMass = (JetColl[i] + JetColl[j]).M();
+      double diff = std::abs(dijetMass - targetMass);
+      
+      if (diff < bestDiff) {
+	bestDiff = diff;
+	bestI = static_cast<int>(i);
+	bestJ = static_cast<int>(j);
+      }
+    }
+  }
+
+  if(JetColl.size() < 1) return RegionTag+"_MN_Bin1";
+
+  double Wmass = (JetColl[bestI] + JetColl[bestJ]).M();
+  double Nmass = (JetColl[bestI] + JetColl[bestJ] + *leps[0]).M();
+
+  if(Wmass < 50) return "false";
+  if(Wmass > 150) return "false";
+    
+  if(param.runPlotter){
+    if(ApplyForSR)        Fill_RegionPlots(param,"Pass"+RegionTag ,  TauColl, JetColl, AK8_JetColl, leps,  METv, nPV, w);
+    else{
+      if(B_JetColl_CR.size() ==1)   Fill_RegionPlots(param,"Pass"+RegionTag+"_InvBJet" ,  TauColl, JetColl, AK8_JetColl, leps,  METv,    nPV, w*param.w.btagSF_tight/param.w.btagSF);
+      else     Fill_RegionPlots(param,"Pass"+RegionTag+"_InvMET" ,  TauColl, JetColl, AK8_JetColl, leps,  METv, nPV, w);
+    }
+  }
+  
+  if(ApplyForSR){
+    if(Nmass < 300) return  RegionTag+"_MN_Bin2";
+    if(Nmass < 400) return  RegionTag+"_MN_Bin3";
+    if(Nmass < 500) return  RegionTag+"_MN_Bin4";
+    if(Nmass < 750) return  RegionTag+"_MN_Bin5";
+    if(Nmass < 1000) return  RegionTag+"_MN_Bin6";
+    return  RegionTag+"_MN_Bin7";
+  }
+  else{
+    if(Nmass < 200) return  RegionTag+"_MN_Bin1";
+    if(Nmass < 400) return  RegionTag+"_MN_Bin2";
+    if(Nmass < 750) return  RegionTag+"_MN_Bin3";
+    return  RegionTag+"_MN_Bin4";
+  }
+}
+
+
+
 
 
 TString HNL_RegionDefinitions::RunSignalRegionAK4String(bool ApplyForSR,HNL_LeptonCore::Channel channel, HNL_LeptonCore::ChargeType qq ,std::vector<Lepton *>& leps, std::vector<Lepton *>& leps_veto ,  std::vector<Tau>& TauColl,std::vector<Jet>& JetColl, std::vector<FatJet>&  AK8_JetColl, std::vector<Jet>& B_JetColl, std::vector<Jet>& B_JetColl_CR, Event& ev, Particle& METv, AnalyzerParameter& param,  float w){

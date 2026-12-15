@@ -291,16 +291,16 @@ void HNL_LeptonCore::FillLimitInput(HNL_LeptonCore::SearchRegion sr, double even
   FillCutflowDef(hist_pathLL,   histname, event_weight,lables, label);
 
   /// Fill SingleBinned                                                                                                                                                                                           
-  vector<HNL_LeptonCore::SearchRegion> SingleBinned = {MuonCR1,        MuonCR2,        MuonCR3,        MuonCR3BDT, 
+  vector<HNL_LeptonCore::SearchRegion> SingleBinned = {MuonCR1,        MuonCR2,        MuonCR3, MuonCR3L,       MuonCR3BDT, 
 
-						       MuonInvBJetCR1, MuonInvMETCR1,MuonInvBJetCR2, MuonInvMETCR2,MuonInvBJetCR3, MuonInvMETCR3,MuonInvBJetCR3BDT, MuonInvMETCR3BDT,
+    MuonInvBJetCR1, MuonInvMETCR1,MuonInvBJetCR2, MuonInvMETCR2,MuonInvBJetCR3, MuonInvMETCR3,MuonInvBJetCR3L, MuonInvMETCR3L,MuonInvBJetCR3BDT, MuonInvMETCR3BDT,
                                                        ElectronCR1,    ElectronCR2,    ElectronCR3,    ElectronCR3BDT, 
-						       ElectronInvBJetCR1, ElectronInvMETCR1,ElectronInvBJetCR2, ElectronInvMETCR2,ElectronInvBJetCR3, ElectronInvMETCR3,ElectronInvBJetCR3BDT, ElectronInvMETCR3BDT,
+						       ElectronInvBJetCR1, ElectronInvMETCR1,ElectronInvBJetCR2, ElectronInvMETCR2,ElectronInvBJetCR3, ElectronInvMETCR3,ElectronInvBJetCR3L, ElectronInvMETCR3L,ElectronInvBJetCR3BDT, ElectronInvMETCR3BDT,
 						       ElectronMuonCR1,ElectronMuonCR2,ElectronMuonCR3,ElectronMuonCR3BDT, 
-						       ElectronMuonInvBJetCR1, ElectronMuonInvMETCR1,ElectronMuonInvBJetCR2, ElectronMuonInvMETCR2,ElectronMuonInvBJetCR3, ElectronMuonInvMETCR3,ElectronMuonInvBJetCR3BDT, ElectronMuonInvMETCR3BDT,
-						       MuonSR1,        MuonSR2,        MuonSR3,        MuonSR3BDT,
-                                                       ElectronSR1,    ElectronSR2,    ElectronSR3,    ElectronSR3BDT,
-                                                       ElectronMuonSR1,ElectronMuonSR2,ElectronMuonSR3,ElectronMuonSR3BDT};
+						       ElectronMuonInvBJetCR1, ElectronMuonInvMETCR1,ElectronMuonInvBJetCR2, ElectronMuonInvMETCR2,ElectronMuonInvBJetCR3, ElectronMuonInvMETCR3,ElectronMuonInvBJetCR3L, ElectronMuonInvMETCR3L,ElectronMuonInvBJetCR3BDT, ElectronMuonInvMETCR3BDT,
+						       MuonSR1,        MuonSR2,        MuonSR3,        MuonSR3L,MuonSR3BDT,
+                                                       ElectronSR1,    ElectronSR2,    ElectronSR3,    ElectronSR3L,ElectronSR3BDT,
+                                                       ElectronMuonSR1,ElectronMuonSR2,ElectronMuonSR3,ElectronMuonSR3L,ElectronMuonSR3BDT};
 
   if(std::find(SingleBinned.begin(), SingleBinned.end(), sr) != SingleBinned.end()){
     FillCutflowDef(hist_path,   histname+"_SingleBin", event_weight,{"SingleBin"}, "SingleBin");
@@ -429,22 +429,27 @@ TString HNL_LeptonCore::GetCutFlowNameFromRegion(HNL_LeptonCore::SearchRegion sr
   if(sr==SR1)    EVHistName= "Cutflow_SR1";
   if(sr==SR2)    EVHistName= "Cutflow_SR2";
   if(sr==SR3)    EVHistName= "Cutflow_SR3";
+  if(sr==SR3L)    EVHistName= "Cutflow_SR3L";
   if(sr==SR3BDT) EVHistName= "Cutflow_SR3BDT";
 
   if(sr==CR1)    EVHistName= "Cutflow_CR1";
   if(sr==CR2)    EVHistName= "Cutflow_CR2";
   if(sr==CR3)    EVHistName= "Cutflow_CR3";
+  if(sr==CR3L)    EVHistName= "Cutflow_CR3L";
   if(sr==CR3BDT) EVHistName= "Cutflow_CR3BDT";
 
   if(sr==MuonSR1)   EVHistName ="MuonSR1";
   if(sr==MuonSR2)   EVHistName ="MuonSR2";
   if(sr==MuonSR3)   EVHistName ="MuonSR3";
+  if(sr==MuonSR3L)   EVHistName ="MuonSR3L";
   if(sr==ElectronSR1 )   EVHistName ="ElectronSR1";
   if(sr==ElectronSR2 )   EVHistName ="ElectronSR2";
   if(sr==ElectronSR3 )   EVHistName ="ElectronSR3";
+  if(sr==ElectronSR3L )   EVHistName ="ElectronSR3L";
   if(sr==ElectronMuonSR1)   EVHistName ="ElectronMuonSR1";
   if(sr==ElectronMuonSR2)   EVHistName ="ElectronMuonSR2";
   if(sr==ElectronMuonSR3)   EVHistName ="ElectronMuonSR3";
+  if(sr==ElectronMuonSR3L)   EVHistName ="ElectronMuonSR3L";
 
   if(sr==MuonSR3BDT)   EVHistName ="MuonSR3BDT";
   if(sr==ElectronSR3BDT)   EVHistName ="ElectronSR3BDT";
@@ -455,12 +460,15 @@ TString HNL_LeptonCore::GetCutFlowNameFromRegion(HNL_LeptonCore::SearchRegion sr
   if(sr==MuonCR1)   EVHistName ="MuonCR1";
   if(sr==MuonCR2)   EVHistName ="MuonCR2";
   if(sr==MuonCR3)   EVHistName ="MuonCR3";
+  if(sr==MuonCR3L)   EVHistName ="MuonCR3L";
   if(sr==ElectronCR1 )   EVHistName ="ElectronCR1";
   if(sr==ElectronCR2 )   EVHistName ="ElectronCR2";
   if(sr==ElectronCR3 )   EVHistName ="ElectronCR3";
+  if(sr==ElectronCR3L )   EVHistName ="ElectronCR3L";
   if(sr==ElectronMuonCR1)   EVHistName ="ElectronMuonCR1";
   if(sr==ElectronMuonCR2)   EVHistName ="ElectronMuonCR2";
   if(sr==ElectronMuonCR3)   EVHistName ="ElectronMuonCR3";
+  if(sr==ElectronMuonCR3L)   EVHistName ="ElectronMuonCR3L";
   if(sr==MuonCR3BDT)   EVHistName ="MuonCR3BDT";
   if(sr==ElectronCR3BDT)   EVHistName ="ElectronCR3BDT";
   if(sr==ElectronMuonCR3BDT)   EVHistName ="ElectronMuonCR3BDT";
@@ -488,6 +496,14 @@ TString HNL_LeptonCore::GetCutFlowNameFromRegion(HNL_LeptonCore::SearchRegion sr
   if(sr==MuonInvMETCR3)   EVHistName ="MuonInvMETCR3";
   if(sr==ElectronInvMETCR3)   EVHistName ="ElectronInvMETCR3";
   if(sr==ElectronMuonInvMETCR3)   EVHistName ="ElectronMuonInvMETCR3";
+  
+  if(sr==MuonInvBJetCR3L)   EVHistName ="MuonInvBJetCR3L";
+  if(sr==ElectronInvBJetCR3L)   EVHistName ="ElectronInvBJetCR3L";
+  if(sr==ElectronMuonInvBJetCR3L)   EVHistName ="ElectronMuonInvBJetCR3L";
+
+  if(sr==MuonInvMETCR3L)   EVHistName ="MuonInvMETCR3L";
+  if(sr==ElectronInvMETCR3L)   EVHistName ="ElectronInvMETCR3L";
+  if(sr==ElectronMuonInvMETCR3L)   EVHistName ="ElectronMuonInvMETCR3L";
 
 
   if(sr==MuonInvBJetCR3BDT)   EVHistName ="MuonInvBJetCR3BDT";
@@ -507,7 +523,8 @@ TString HNL_LeptonCore::GetCutFlowNameFromRegion(HNL_LeptonCore::SearchRegion sr
   if(sr==ChannelDepSR1)     EVHistName ="ChannelDependant_SR1";
   if(sr==ChannelDepSR2)     EVHistName ="ChannelDependant_SR2";
   if(sr==ChannelDepSR3)     EVHistName ="ChannelDependant_SR3_BDT";
-  if(sr==ChannelDepSR3HM)   EVHistName ="ChannelDependant_SR3_HighMass";
+  if(sr==ChannelDepSR3L)   EVHistName ="ChannelDependant_SR3_LowMass";
+  if(sr==ChannelDepSR3H)   EVHistName ="ChannelDependant_SR3_HighMass";
 
   if(sr==SRLowMass)         EVHistName  ="SR_SummaryBDT";
   if(sr==CRLowMass)         EVHistName  ="CR_Summary";
@@ -516,7 +533,8 @@ TString HNL_LeptonCore::GetCutFlowNameFromRegion(HNL_LeptonCore::SearchRegion sr
   if(sr==ChannelDepCR1)     EVHistName ="ChannelDependant_CR1";
   if(sr==ChannelDepCR2)     EVHistName ="ChannelDependant_CR2";
   if(sr==ChannelDepCR3)     EVHistName ="ChannelDependant_CR3_BDT";
-  if(sr==ChannelDepCR3HM)   EVHistName ="ChannelDependant_CR3_HighMass";
+  if(sr==ChannelDepCR3L)   EVHistName ="ChannelDependant_CR3_LowMass";
+  if(sr==ChannelDepCR3H)   EVHistName ="ChannelDependant_CR3_HighMass";
   
   //// Region plots
   if(sr == ControlRegion)   EVHistName = "ValidationRegionFlow";
@@ -543,10 +561,12 @@ vector<TString>  HNL_LeptonCore::GetLimitLabelsFromRegion(HNL_LeptonCore::Search
   }
   if(sr==MuonSR2    || sr==ElectronSR2   || sr==ElectronMuonSR2)      return GetLimitLabels("SR2");
   if(sr==MuonSR3    || sr==ElectronSR3   || sr==ElectronMuonSR3)      return GetLimitLabels("SR3",channel);
+  if(sr==MuonSR3L    || sr==ElectronSR3L   || sr==ElectronMuonSR3L)      return GetLimitLabels("SR3L",channel);
 
   if(sr==MuonCR1    || sr==ElectronCR1   || sr==ElectronMuonCR1)      return {"CR1"};
   if(sr==MuonCR2    || sr==ElectronCR2   || sr==ElectronMuonCR2)      return {"CR2"};
   if(sr==MuonCR3    || sr==ElectronCR3   || sr==ElectronMuonCR3)      return GetLimitLabels("CR3");
+  if(sr==MuonCR3L    || sr==ElectronCR3L   || sr==ElectronMuonCR3L)      return GetLimitLabels("CR3L");
 
 
   if(sr==MuonInvBJetCR1 || sr==ElectronInvBJetCR1 || sr==ElectronMuonInvBJetCR1)  return  {"CR1_InvBJet"};
@@ -557,7 +577,9 @@ vector<TString>  HNL_LeptonCore::GetLimitLabelsFromRegion(HNL_LeptonCore::Search
 
   if(sr==MuonInvBJetCR3 || sr==ElectronInvBJetCR3 || sr==ElectronMuonInvBJetCR3)  return GetLimitLabels("CR3");
   if(sr==MuonInvMETCR3 || sr==ElectronInvMETCR3 || sr==ElectronMuonInvMETCR3)  return  GetLimitLabels("CR3");
-
+  
+  if(sr==MuonInvBJetCR3L || sr==ElectronInvBJetCR3L || sr==ElectronMuonInvBJetCR3L)  return GetLimitLabels("CR3L");
+  if(sr==MuonInvMETCR3L || sr==ElectronInvMETCR3L || sr==ElectronMuonInvMETCR3L)  return  GetLimitLabels("CR3L");
 
   if(sr==MuonCR3BDT || sr==ElectronCR3BDT || sr==ElectronMuonCR3BDT)  return  GetBDTLimitLabels("CR3BDT_"+channel);
   if(sr==MuonInvBJetCR3BDT || sr==ElectronInvBJetCR3BDT || sr==ElectronMuonInvBJetCR3BDT)  return  GetBDTLimitLabels("CR3BDT_"+channel);
@@ -653,12 +675,14 @@ vector<TString>  HNL_LeptonCore::GetLabelsFromRegion(HNL_LeptonCore::SearchRegio
   if(sr==ChannelDepSR1)   labels = {"MuMu_SR1","EE_SR1","EMu_SR1"};
   if(sr==ChannelDepSR2)   labels = {"MuMu_SR2","EE_SR2","EMu_SR2"};
   if(sr==ChannelDepSR3)   labels = {"MuMu_SR3","EE_SR3","EMu_SR3"};
-  if(sr==ChannelDepSR3HM) labels = {"MuMu_SR3_HM","EE_SR3_HM","EMu_SR3_HM"};
+  if(sr==ChannelDepSR3L)  labels = {"MuMu_SR3L","EE_SR3L","EMu_SR3L"};
+  if(sr==ChannelDepSR3H) labels = {"MuMu_SR3H","EE_SR3H","EMu_SR3H"};
   
   if(sr==ChannelDepCR1)      labels = {"MuMu_CR1","EE_CR1","EMu_CR1"};
   if(sr==ChannelDepCR2)      labels = {"MuMu_CR2","EE_CR2","EMu_CR2"};
   if(sr==ChannelDepCR3)      labels = {"MuMu_CR3","EE_CR3","EMu_CR3"};
-  if(sr==ChannelDepCR3HM)    labels = {"MuMu_CR3_HM","EE_CR3_HM","EMu_CR3_HM"};
+  if(sr==ChannelDepCR3L)    labels = {"MuMu_CR3L","EE_CR3L","EMu_CR3L"};
+  if(sr==ChannelDepCR3H)    labels = {"MuMu_CR3H","EE_CR3H","EMu_CR3H"};
 
   //// SR Labels
   if(sr==SRLowMass)    labels = {"Preselection","Inclusive_SR","SR1","SR2","SR3_LowMass"};

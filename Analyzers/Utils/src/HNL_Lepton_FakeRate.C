@@ -194,11 +194,11 @@ void HNL_Lepton_FakeRate::executeEvent(){
     /// Measure FR in Data    
     
     VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,MuMu,HNL_LeptonCore::NormTo1Invpb,{"FR"},"POGHighPtWithLooseTrkIso", "POGHighPtWithLooseTrkIso","POGHighPt"));
-    VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,MuMu,HNL_LeptonCore::NormTo1Invpb,{"FR"},"Peking"        , "Peking",    "Peking_FO"));
+    //VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,MuMu,HNL_LeptonCore::NormTo1Invpb,{"FR"},"Peking"        , "Peking",    "Peking_FO"));
     VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,MuMu,HNL_LeptonCore::NormTo1Invpb,{"FR"},"HNTightV2"     , "HNTightV2", "HNLooseV1"));
     VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,MuMu,HNL_LeptonCore::NormTo1Invpb,{"FR"},"HNL_HN3L"      , "HNL_HN3L",  "HNL_TopMVA_FO_MM"));
     VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,MuMu,HNL_LeptonCore::NormTo1Invpb,{"FR"},"HNL_ULID_"+GetYearString()   , "HNL_ULID_"+GetYearString(),    "HNL_ULID_FO"));
-    
+
     goto RunJobs;
   }
   if(HasFlag("HEMJetFakes")){
@@ -282,10 +282,13 @@ void HNL_Lepton_FakeRate::executeEvent(){
 
   if(HasFlag("RunRatesFullEEID")){
     /// Measure FR in Data                                                                                                                                                                                                                        
-    VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,EE,HNL_LeptonCore::NormTo1Invpb,{"FR"},"Peking"        , "Peking",    "Peking_FO"));
+    //VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,EE,HNL_LeptonCore::NormTo1Invpb,{"FR"},"Peking"        , "Peking",    "Peking_FO"));
     VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,EE,HNL_LeptonCore::NormTo1Invpb,{"FR"},"HNTightV2"     , "HNTightV2", "HNLooseV4"));
     VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,EE,HNL_LeptonCore::NormTo1Invpb,{"FR"},"HNL_ULID_"+GetYearString()   , "HNL_ULID_"+GetYearString(),    "HNL_ULID_FO"));
-
+    VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,EE,HNL_LeptonCore::NormTo1Invpb,{"FR"},"HNL_ULID_Baseline_"+GetYearString()   , "HNL_ULID_"+GetYearString(),    "HNL_ULID_Baseline"));
+    VParameters.push_back(SetupFakeParameter(AnalyzerParameter::Central,EE,HNL_LeptonCore::NormTo1Invpb,{"FR"},"HNL_ULID_Fake_HighPt"   , "HNL_ULID_Fake_HighPt",    "HNL_ULID_Baseline"));
+    
+    
     goto RunJobs;
   }
 
@@ -1165,6 +1168,20 @@ void HNL_Lepton_FakeRate::MakeFakeRatePlots(TString label, TString mutag,Analyze
 	  GetMuFakeRates("PtCone",  leps, blepsT, param,  jets,        label+"_"+param.GetSystType(),(event_weight));
 	  GetMuFakeRates("PtCorr",  leps, blepsT, param,  jets,        label+"_"+param.GetSystType(),(event_weight));
 	  GetMuFakeRates("PtParton",leps, blepsT, param,  jets,        label+"_"+param.GetSystType(),(event_weight));
+
+	  for (int step = 0; step <= 10; ++step) {
+	    TString method = TString::Format("PtParton_%dp%d", step / 10, step % 10);
+	    
+	    GetMuFakeRates(
+			   method,
+			   leps,
+			   blepsT,
+			   param,
+			   jets,
+			   label + "_" + param.GetSystType(),
+			   event_weight
+			   );
+	  }
 	  GetMuFakeRates("MotherPt",leps, blepsT, param,  jets,        label+"_"+param.GetSystType(),(event_weight));
 	}
 	else{
@@ -1173,6 +1190,20 @@ void HNL_Lepton_FakeRate::MakeFakeRatePlots(TString label, TString mutag,Analyze
 	  GetElFakeRates("TrkPtCone",leps, blepsT, param,  jets,          label+"_"+param.GetSystType(),(event_weight));
 	  GetElFakeRates("PtCorr",leps, blepsT, param,  jets,          label+"_"+param.GetSystType(),(event_weight));
 	  GetElFakeRates("PtParton",leps, blepsT, param,  jets,        label+"_"+param.GetSystType(),(event_weight));
+
+	  for (int step = 0; step <= 10; ++step) {
+	    TString method = TString::Format("PtParton_%dp%d", step / 10, step % 10);
+	    
+	    GetElFakeRates(
+			   method,
+			   leps,
+			   blepsT,
+			   param,
+			   jets,
+			   label + "_" + param.GetSystType(),
+			   event_weight
+			   );
+	  }
 	  GetElFakeRates("MotherPt",leps, blepsT, param,  jets,        label+"_"+param.GetSystType(),(event_weight));
 	}
       }
@@ -1326,12 +1357,15 @@ void HNL_Lepton_FakeRate::GetElFakeRates(TString Method, std::vector<Lepton *> l
     }
     else return ;
   }
+
+  
   else if(Method == "PtParton"){
     PtHist ="ptcone";
     ptname = "ptparton_eta";
     double PTPartonSF = GetPtPartonSF(*leps[0], LooseID,param);
 
     lep_pt      =  (leps[0]->PtParton(PTPartonSF,MVACut) < UpperPtCut) ?  leps[0]->PtParton(PTPartonSF, MVACut) : UpperPtCutM1;
+    
     double uncorr_lep_pt = (leps[0]->PtParton(1,MVACut) < UpperPtCut) ?  leps[0]->PtParton(1, MVACut) : UpperPtCutM1;
 
     FillProf((param.Name + "_FakeCR"+param.GetSystType()+"_MVA_PtParton").Data(), leps[0]->HNL_MVA_Fake(MVAKey), lep_pt, event_weight, 100, -1, 1);
@@ -1358,6 +1392,89 @@ void HNL_Lepton_FakeRate::GetElFakeRates(TString Method, std::vector<Lepton *> l
     
   }
 
+  else if (Method.BeginsWith("PtParton_")) {
+    PtHist = "ptcone";
+    ptname = "ptparton_eta";
+    
+    double PTPartonSF = 0.0;
+    
+    if (Method == "PtParton") {
+      PTPartonSF = GetPtPartonSF(*leps[0], LooseID, param);
+    } else {
+      bool validMethod = false;
+      
+      // Accept PtParton_0p0, PtParton_0p1, ..., PtParton_1p0.
+      for (int step = 0; step <= 10; ++step) {
+	TString expectedMethod =
+	  TString::Format("PtParton_%dp%d", step / 10, step % 10);
+	
+	if (Method == expectedMethod) {
+	  PTPartonSF = step / 10.0;
+	  validMethod = true;
+	  break;
+	}
+      }
+      
+      if (!validMethod) {
+	std::cerr << "Unsupported PtParton method: "
+		  << Method.Data() << std::endl;
+	return;
+      }
+    }
+    
+    lep_pt = (leps[0]->PtParton(PTPartonSF, MVACut) < UpperPtCut)
+      ? leps[0]->PtParton(PTPartonSF, MVACut)
+                 : UpperPtCutM1;
+    
+    double uncorr_lep_pt =
+      (leps[0]->PtParton(1.0, MVACut) < UpperPtCut)
+      ? leps[0]->PtParton(1.0, MVACut)
+      : UpperPtCutM1;
+    
+    FillProf(
+	     (param.Name + "_FakeCR" + param.GetSystType() +
+	      "_MVA_" + Method).Data(),
+	     leps[0]->HNL_MVA_Fake(MVAKey),
+	     lep_pt,
+	     event_weight,
+	     100, -1, 1
+	     );
+    
+    FillProf(
+	     (param.Name + "_FakeCR" + param.GetSystType() +
+	      "_MVA_" + Method + "_Uncorr").Data(),
+	     leps[0]->HNL_MVA_Fake(MVAKey),
+	     uncorr_lep_pt,
+	     event_weight,
+	     100, -1, 1
+	     );
+    
+    if (lep_pt > 40) {
+      if (leps[0]->Pt() < 25) return;
+      if (!pass_23) return;
+      
+      if (!IsData) {
+	weight_ptcorr *= ev.GetTriggerLumi(triggerslist_23) * NVxt_El23;
+      }
+    } else if (lep_pt > 23) {
+      if (leps[0]->Pt() < 15) return;
+      if (!pass_12) return;
+      
+      if (!IsData) {
+	weight_ptcorr *= ev.GetTriggerLumi(triggerslist_12) * NVxt_El12;
+      }
+    } else if (lep_pt > 10) {
+      if (leps[0]->Pt() < 10) return;
+      if (!pass_12) return;
+      
+      if (!IsData) {
+	weight_ptcorr *= ev.GetTriggerLumi(triggerslist_12) * NVxt_El12;
+      }
+    } else {
+      return;
+    }
+  }
+  
   else if(Method == "PtCorr"){
 
     PtHist ="ptcone";
@@ -1582,10 +1699,79 @@ void HNL_Lepton_FakeRate::GetMuFakeRates(TString Method, std::vector<Lepton *> l
    else return ;
     
   }
-
-
+  else if (Method.BeginsWith("PtParton_")) {
+    ptname = "ptparton_eta";
+    
+    double PTPartonSF = 0.0;
+    
+    if (Method == "PtParton") {
+      // Preserve the existing behavior for the original method.
+      PTPartonSF = GetPtPartonSF(*leps[0], LooseID, param);
+    } else {
+      bool validMethod = false;
+      
+      // Accept PtParton_0p0, PtParton_0p1, ..., PtParton_1p0.
+      for (int step = 0; step <= 10; ++step) {
+	TString expectedMethod =
+	  TString::Format("PtParton_%dp%d", step / 10, step % 10);
+	
+	if (Method == expectedMethod) {
+	  PTPartonSF = step / 10.0;
+	  validMethod = true;
+	  break;
+	}
+      }
+      
+      if (!validMethod) {
+	std::cerr << "Unsupported PtParton method: "
+		  << Method.Data() << std::endl;
+	return;
+      }
+    }
+    
+    lep_pt = (leps[0]->PtParton(PTPartonSF, MVACut) < UpperPtCut)
+      ? leps[0]->PtParton(PTPartonSF, MVACut)
+      : UpperPtCutM1;
+    
+    FillProf(
+	     (param.Name + "_FakeCR40_MVA_" + Method).Data(),
+	     leps[0]->HNL_MVA_Fake(MVAKey),
+	     lep_pt,
+	     event_weight,
+	     100, -1, 1
+	     );
+    
+    if (lep_pt > 30) {
+      if (leps[0]->Pt() < 20) return;
+      if (!pass_17) return;
+      
+      if (!IsData) {
+	weight_ptcorr *= ev.GetTriggerLumi(triggerslist_17)
+	  * ApplyNvtxReweight(nPV, triggerslist_17);
+      }
+    } else if (lep_pt > 15) {
+      if (leps[0]->Pt() < 10) return;
+      if (!pass_8) return;
+      
+      if (!IsData) {
+	weight_ptcorr *= ev.GetTriggerLumi(triggerslist_8)
+	  * ApplyNvtxReweight(nPV, triggerslist_8);
+      }
+    } else if (lep_pt > 10) {
+      if (leps[0]->Pt() < 5) return;
+      if (!pass_8) return;
+      
+      if (!IsData) {
+	weight_ptcorr *= ev.GetTriggerLumi(triggerslist_8)
+	  * ApplyNvtxReweight(nPV, triggerslist_8);
+      }
+    } else {
+      return;
+    }
+  }
+  
   if(Method == "PtCorr"){
-
+    
     ptname = "ptcorr_eta";
     lep_pt      = (leps[0]->CalcMVACone( MVACut)  < UpperPtCut) ? leps[0]->CalcMVACone(MVACut)  : UpperPtCutM1;
     

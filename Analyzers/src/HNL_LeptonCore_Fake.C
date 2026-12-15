@@ -3,7 +3,7 @@
 double HNL_LeptonCore::GetPtPartonSF(Lepton  Lep, TString LooseID,AnalyzerParameter param){
 
   if(HasFlag("Fake_MC")) return 1;
-  
+  if(RunConv)  return 0.8;
   if(!LooseID.Contains("ULID")) return 1;
 
   /// Treat HNL_HighPt_ULID ... same as HNL_ULID
@@ -196,7 +196,9 @@ double HNL_LeptonCore::GetFakeRateMuon(Muon mu, AnalyzerParameter param){
 double HNL_LeptonCore::GetFakeWeight(std::vector<Lepton *> leps, AnalyzerParameter _param){
 
   //// Access event weight based on Lepton collection                                                               
-  if(!IsDATA) return 1.;
+  if(!IsDATA) {
+    if(!(RunFake&&RunConv))    return 1.;
+  }
 
   fakeEst->IgnoreNoHist=true;
 

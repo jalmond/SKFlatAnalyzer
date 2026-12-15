@@ -2,7 +2,7 @@
 
 analyzer="HNL_Lepton_ID_BDT_Studies"
 rundir="HNL_Lepton_ID_BDT_Studies"
-datapath="${SKFlat_WD}/runJobs/HNL/${analyzer}/Data/"
+datapath="${SKFlat_WD}/runJobs/SampleLists/Data/"
 mcpath="${SKFlat_WD}/runJobs/SampleLists/Bkg/Fake/"
 njobs=250
 nmax=800
@@ -25,12 +25,12 @@ run_cmd() {
 }
 
 run_BDT() {
-    local era_list=("2018")
+    #local era_list=("2018")
     for era in "${era_list[@]}"; do
-        run_cmd "SKFlat.py -a $analyzer -i DYJetsToMuMu_MiNNLO -n 400 --nmax 400 -e $era --skim SkimTree_DileptonBDT --userflags BDTPerType,BDTPlots,BDT &"
-        run_cmd "SKFlat.py -a $analyzer -i DYJetsToEE_MiNNLO   -n 400 --nmax 400 -e $era --skim SkimTree_DileptonBDT --userflags BDTPerType,BDTPlots,BDT &"
-        # run_cmd "SKFlat.py -a $analyzer -i TTLJ_powheg -n 400 --nmax 400 -e $era --skim SkimTree_DileptonBDT --userflags BDTPerType,BDTPlots,BDT &"
-        # run_cmd "SKFlat.py -a $analyzer -l ${datapath}/DATA_${era}.txt -n 100 --nmax 400 --userflag BDTPerType,BDTPlots,BDT -e $era --skim SkimTree_DileptonBDT &"
+        #run_cmd "SKFlat.py -a $analyzer -i DYJetsToMuMu_MiNNLO -n 400 --nmax 400 -e $era --skim SkimTree_DileptonBDT --userflags BDTPlots,BDT &"
+        run_cmd "SKFlat.py -a $analyzer -i DYJetsToEE_MiNNLO   -n 400 --nmax 400 -e $era --skim SkimTree_DileptonBDT --userflags BDTPlots,BDT &"
+        run_cmd "SKFlat.py -a $analyzer -i TTLJ_powheg -n 400 --nmax 400 -e $era --skim SkimTree_DileptonBDT --userflags BDTPlots,BDT &"
+        run_cmd "SKFlat.py -a $analyzer -l ${datapath}/DL/${era}_DiLepton_EE.txt -n 100 --nmax 400 --userflag BDTPlots,BDT -e $era --skim SkimTree_DileptonBDT &"
     done
 }
 

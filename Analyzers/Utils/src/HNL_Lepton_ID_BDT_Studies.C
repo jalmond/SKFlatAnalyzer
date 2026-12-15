@@ -173,6 +173,7 @@ void HNL_Lepton_ID_BDT_Studies::executeEvent(){
   }
   
 
+  
   if(HasFlag("BDTPerType")){
 
     int nbin_pt    =10;
@@ -206,13 +207,13 @@ void HNL_Lepton_ID_BDT_Studies::executeEvent(){
       if(ilep.PassID(param.Muon_FR_ID))FillHist("LepTypeFR/Muon/"+LepType+"_Loose", PtLep,   weight, nbin_pt, ptbins,"");
       if(ilep.PassID(param.Muon_Tight_ID))FillHist("LepTypeFR/Muon/"+LepType+"_Tight", PtLep,   weight, nbin_pt, ptbins,"");
     }
-    return;
+
   }
   
   if(HasFlag("BDTPlots")){
     
-    
     for(auto ilep : ElectronCollProbe){
+
       TString  LepType = "";
       if ( FindHEMElectron (ilep )) continue;
       
@@ -232,6 +233,7 @@ void HNL_Lepton_ID_BDT_Studies::executeEvent(){
       TString etastring = ilep.sEtaRegion();
       
       FillBDTHists(ilep,LepType+"/"+ptstring+"_"+etastring,weight);
+
     }
   
     
@@ -248,7 +250,6 @@ void HNL_Lepton_ID_BDT_Studies::executeEvent(){
       
       
       FillBDTHists(ilep,LepType+"/Muon",weight);
-      
   
     }
 
@@ -264,14 +265,12 @@ void HNL_Lepton_ID_BDT_Studies::executeEvent(){
       if(ilep.IsEWtau()) continue;
       if (LepType == "") continue;
       
-      
       FillBDTHists(ilep,LepType+"/Electron",weight);
       
     }
-    return;
   }
 
-
+  
   for(auto ilep : LeptonCollProbe){
 
     TString tag= ilep->LepGenTypeString();
@@ -311,6 +310,7 @@ void HNL_Lepton_ID_BDT_Studies::executeEvent(){
       
       if(i.Contains("IsFake") && HasBjet) continue;
       map<TString, double> mapBDT = ilep->MAPBDT();
+      
       for(auto imap : mapBDT )  FillHist("BDTVariable/"+ ilep->GetFlavour()+ "/"+ i+"_"+imap.first, imap.second  , weight, 200, -1., 1);
 
     }
@@ -360,7 +360,7 @@ void HNL_Lepton_ID_BDT_Studies::executeEvent(){
         if(imuon.HNL_MVA_Fake("EDv4")  > 0.6)  FillHist("BDTVariablesNP4/"  + imuon.GetFlavour()+ "/"+ i+"_"+imap.first, imap.second  , weight, 200, -1., 1);
       }
 
-      vector<TString> IDs = {"HNTightV2","HNL_Peking","HNTight_17028","HNL_HN3L","HNL_ULID_"+GetYearString()};
+      vector<TString> IDs = {"HNTightV2","Peking","HNTight_17028","HNL_HN3L","HNL_ULID_"+GetYearString()};
 
       int nbin_pt    =10;
       double ptbins    [nbin_pt    +1] = { 10.,15.,20.,30.,35., 40.,50., 60., 80., 100.,200.};
@@ -417,7 +417,7 @@ void HNL_Lepton_ID_BDT_Studies::executeEvent(){
       if(i.Contains("IsFake") && HasBjet) continue;
       
       
-      if(iel.PassID("HNL_ULID_HighPt_"+GetYearString()))FillElectronKinematicPlots(param, "Tight"+iel.GetFlavour(), iel, weight);
+      if(iel.PassID("HNL_HighPt_ULID_"+GetYearString()))FillElectronKinematicPlots(param, "Tight"+iel.GetFlavour(), iel, weight);
       FillElectronKinematicPlots(param,"LooseUL_"+iel.GetFlavour()+i , iel, weight);
 
       
@@ -458,7 +458,7 @@ void HNL_Lepton_ID_BDT_Studies::executeEvent(){
       }
       
 
-      vector<TString> IDs = {"HNTightV2","HNL_Peking_"+GetYearString(),  "HNTight_17028","HNL_HighPt_ULID" , "HNL_ULID_Conv_HighPt"};
+      vector<TString> IDs = {"HNTightV2","Peking",  "HNTight_17028","HNL_HighPt_ULID" , "HNL_ULID_Conv_HighPt"};
 
 
       int nbin_pt    =10;
@@ -482,8 +482,10 @@ void HNL_Lepton_ID_BDT_Studies::executeEvent(){
   
   HNL_LeptonCore::Channel dilep_channel= EE;
   if(MuonCollProbe.size() > 0) return;
-  if(HasFlag("BDT"))MakeBDTPlots(param,dilep_channel, ElectronCollProbe, param.Electron_Tight_ID, weight);
   
+  if(HasFlag("BDT"))MakeBDTPlots(param,dilep_channel, ElectronCollProbe, param.Electron_Tight_ID, weight);
+
+
   return;
   
   

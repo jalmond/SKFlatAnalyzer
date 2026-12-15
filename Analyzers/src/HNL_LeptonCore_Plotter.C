@@ -1226,7 +1226,6 @@ void HNL_LeptonCore::FillLeptonKinematicPlots(AnalyzerParameter& param, TString 
   label += label_lep;
 
   /// Kinematics
-  if(_jentry < 10000) cout << "Filling " << cut+ "/Lepton_Pt_"+label << endl;
   FillHist( cut+ "/Lepton_Pt_"+label   , lep.Pt() , w, 5000, 0.0, 10000.0, label_lep+"p_{T} GeV");
   FillHist( cut+ "/Lepton_Eta_"+label  , lep.Eta() , w, 60, -3.0, 3.0,label_lep+"#eta");
   FillHist( cut+ "/Lepton_Phi_"+label  , lep.Phi() , w, 200, -10.0, 10.0,label_lep+"#phi");
@@ -1285,8 +1284,6 @@ void HNL_LeptonCore::FillMuonKinematicPlots(AnalyzerParameter& param, TString  c
 
   TString label = param.hpostfix;
 
-  if(_jentry < 10000) cout << "Filling Muon " << cut+ "/Muon/Mva_"+label << endl;
-
   FillHist( cut+ "/Muon/Mva_"+label    , lep.MVA(), w, 600, -1.0, 1.0, "MVA");
   FillHist( cut+ "/Muon/Chi2_"+label   , lep.Chi2(), w, 200,0.0, 20.0, "chi2");
   FillHist( cut+ "/Muon/Validhits_"+label  , lep.ValidMuonHits(), w, 100,0.0, 100.0, "");
@@ -1322,7 +1319,7 @@ void HNL_LeptonCore::FillAllElectronPlots(AnalyzerParameter& param , TString  cu
 
   if(!DrawSyst(param)) return;
 
-  TString label  = param.hpostfix;
+  TString label  = cut +param.hpostfix;
 
 
   FillHist( cut+ "/NElectrons"+label , size(ElectronColl) , w, 5, 0.0, 5.0, "n_{el}");
@@ -1339,18 +1336,19 @@ void HNL_LeptonCore::FillAllElectronPlots(AnalyzerParameter& param , TString  cu
     TString gen_label ="";
     if (LepType >= 0) gen_label = to_string(LepType);
     else gen_label = "Minus_"+to_string(fabs(LepType));
-
-    if(Analyzer.Contains("BDTStudies")){
+    
+    if(GenTypeMatched(MatchGenDef(All_Gens,ElectronColl.at(i)))){
       
-      if(GenTypeMatched(MatchGenDef(All_Gens,ElectronColl.at(i)))){
-
-	TString myString = "Electron_"+label+"_"+ ElectronColl.at(i).CloseJet_Flavour()+"_"+MatchGenDef(All_Gens,ElectronColl[i])+"_"+ cut;
-	if(label.Contains("Fake")) FillElectronKinematicPlots( param,myString , ElectronColl.at(i), w);
-      }
+      TString myString = "Electron_"+label+"_"+ ElectronColl.at(i).CloseJet_Flavour()+"_"+MatchGenDef(All_Gens,ElectronColl[i])+"_"+ cut;
+      if(label.Contains("Fake")) FillElectronKinematicPlots( param,myString , ElectronColl.at(i), w);
     }
-    TString myString = "Electron_"+label+"_"+ ElectronColl.at(i).CloseJet_Flavour() + cut;
+    
+    //TString myString = "Electron_"+label+"_"+ ElectronColl.at(i).CloseJet_Flavour() + cut;
+    TString myString = "Electron_"+label+"_"+  cut;
     FillElectronKinematicPlots( param,myString , ElectronColl.at(i), w);
- 
+    FillElectronKinematicPlots( param,"Electron_"+label , ElectronColl.at(i), w);
+
+    
   }
   return;
 }

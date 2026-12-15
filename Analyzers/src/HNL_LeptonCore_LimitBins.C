@@ -73,7 +73,10 @@ void HNL_LeptonCore::DefineLimitBins(){
   sr1bins_mm_byMass["2000"] = {0.0, 595.0, 785.0, 965.0, 1185.0, 5000.0};
   sr1bins_mm_byMass["2500"] = {0.0, 595.0, 785.0, 965.0, 1185.0, 5000.0};
   sr1bins_mm_byMass["3000"] = {0.0, 615.0, 860.0, 985.0, 1185.0, 5000.0};
-      
+  sr1bins_mm_byMass["0"] = {0.0, 400.0, 600.0, 800.0, 1000.0, 5000.0};
+  
+  
+  
   sr1bins_ee_byMass["400"] = {0.0, 330.0, 390.0, 440.0, 740.0, 5000.0};
   sr1bins_ee_byMass["450"] = {0.0, 410.0, 450.0, 495.0, 905.0, 5000.0};
   sr1bins_ee_byMass["500"] = {0.0, 455.0, 490.0, 560.0, 905.0, 5000.0};
@@ -90,7 +93,9 @@ void HNL_LeptonCore::DefineLimitBins(){
   sr1bins_ee_byMass["2000"] = {0.0, 750.0, 905.0, 1185.0, 1420.0, 5000.0};
   sr1bins_ee_byMass["2500"] = {0.0, 750.0, 905.0, 1185.0, 1420.0, 5000.0};
   sr1bins_ee_byMass["3000"] = {0.0, 670.0, 865.0, 1190.0, 1420.0, 5000.0};
-
+  sr1bins_ee_byMass["0"] = {0.0, 400.0, 600.0, 800.0, 1000.0, 5000.0};
+  
+  
   sr1bins_em_byMass["400"] = {0.0, 355.0, 385.0, 440.0, 665.0, 5000.0};
   sr1bins_em_byMass["450"] = {0.0, 410.0, 445.0, 490.0, 665.0, 5000.0};
   sr1bins_em_byMass["500"] = {0.0, 460.0, 495.0, 565.0, 665.0, 5000.0};
@@ -107,8 +112,9 @@ void HNL_LeptonCore::DefineLimitBins(){
   sr1bins_em_byMass["2000"] = {0.0, 700.0, 935.0, 1080.0, 1500.0, 5000.0};
   sr1bins_em_byMass["2500"] = {0.0, 700.0, 935.0, 1080.0, 1500.0, 5000.0};
   sr1bins_em_byMass["3000"] = {0.0, 665.0, 850.0, 1075.0, 1500.0, 5000.0};
-  
-  vector<TString> masses_to_prepare = {"400", "450","500", "600", "700", "800","900","1000","1100","1200","1300","1500","1700","2000","2500","3000"};
+  sr1bins_em_byMass["0"] = {0.0, 400.0, 600.0, 800.0, 1000.0, 5000.0};
+
+  vector<TString> masses_to_prepare = {"0","400", "450","500", "600", "700", "800","900","1000","1100","1200","1300","1500","1700","2000","2500","3000"};
   if(HasFlag("SR1_MassGroups"))  masses_to_prepare = {"MassRange1","MassRange2","MassRange3"};
   
   // --------------------------------------------
@@ -193,9 +199,18 @@ void HNL_LeptonCore::DefineLimitBins(){
   map_bins_labels ["SR3_EE"]   = EE_SR3;
   map_bins_labels ["SR3_EMu"]  = EMu_SR3;
 
+  map_bins_labels ["SR3L_MuMu"]  = {"SR3L_MN_bin1","SR3L_MN_bin2","SR3L_MN_bin3","SR3L_MN_bin4","SR3L_MN_bin5","SR3L_MN_bin6","SR3L_MN_bin7"};
+  map_bins_labels ["SR3L_EE"]  = {"SR3L_MN_bin1","SR3L_MN_bin2","SR3L_MN_bin3","SR3L_MN_bin4","SR3L_MN_bin5","SR3L_MN_bin6","SR3L_MN_bin7"};
+  map_bins_labels ["SR3L_EMu"]  = {"SR3L_MN_bin1","SR3L_MN_bin2","SR3L_MN_bin3","SR3L_MN_bin4","SR3L_MN_bin5","SR3L_MN_bin6","SR3L_MN_bin7"};
+
+  
   std::vector<TString> CR3 = {"CR3_bin1","CR3_bin2","CR3_bin3","CR3_bin4"};
   map_bins_labels ["CR3"]    = CR3;
-   
+  
+  std::vector<TString> CR3L = {"CR3L_MN_bin1","CR3L_MN_bin2","CR3L_MN_bin3","CR3L_MN_bin4"};
+  map_bins_labels ["CR3L"]    = CR3L;
+
+  
 
      
   return ;

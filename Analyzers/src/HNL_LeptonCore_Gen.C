@@ -20,6 +20,15 @@ bool HNL_LeptonCore::PassGenMatchFilter(vector<Lepton *> leps, AnalyzerParameter
     if(nFake> 0) return true;
     return false;
   }
+
+  if(RunFake&&RunConv){
+    int nConv(0);
+    for(auto ilep: leps){
+      if( ilep->IsConv())     nConv++;
+    }
+    if(nConv > 0) return true;
+    else return false;
+  }
   
   bool DEBUG = false;
   if(DEBUG) cout << "RunFake = " << RunFake << " RunCF = " << RunCF << " RunConv = " << RunConv << endl;

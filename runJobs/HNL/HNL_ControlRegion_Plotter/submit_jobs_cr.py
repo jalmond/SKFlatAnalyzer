@@ -233,6 +233,14 @@ RunCF=True
 RunConv=True
 RunSignal=False
 
+if args.RunSignal:
+    RunData=False
+    RunFake=False
+    RunCF=False
+    RunConv=False
+    RunPrompt=False
+    RunSignal=True
+
 if args.RunPrompt:
     RunData=False
     RunFake=False

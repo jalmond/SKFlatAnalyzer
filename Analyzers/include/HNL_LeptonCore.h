@@ -61,72 +61,182 @@ class HNL_LeptonCore : public AnalyzerCore {
   };
 
 
-  enum SearchRegion {
-    // Channel-Dependent Regions
-    ChannelDepPresel, ChannelDepSR1, ChannelDepSR2, ChannelDepSR3, ChannelDepSR3HM,
-    ChannelDepDilep, ChannelDepTrigger, ChannelDepInc, ChannelDepIncQ,
-    ChannelDepCR1, ChannelDepCR2, ChannelDepCR3, ChannelDepCR3HM,
-    
+enum SearchRegion {
+    // Channel-dependent regions
+    ChannelDepPresel,
+    ChannelDepSR1,
+    ChannelDepSR2,
+    ChannelDepSR3,
+    ChannelDepSR3L,
+    ChannelDepSR3H,
+    ChannelDepDilep,
+    ChannelDepTrigger,
+    ChannelDepInc,
+    ChannelDepIncQ,
+    ChannelDepCR1,
+    ChannelDepCR2,
+    ChannelDepCR3,
+    ChannelDepCR3L,
+    ChannelDepCR3H,
 
-    // Summary Regions
-    MuonSRSummary, ElectronSRSummary, ElectronMuonSRSummary,
+    // Summary regions
+    MuonSRSummary,
+    ElectronSRSummary,
+    ElectronMuonSRSummary,
 
-    // Signal Regions (SR)
-    MuonSR1, ElectronSR1, ElectronMuonSR1,
-    MuonSR2, ElectronSR2, ElectronMuonSR2,
-    MuonSR3, ElectronSR3, ElectronMuonSR3,
-    MuonSR3BDT, ElectronSR3BDT, ElectronMuonSR3BDT,
+    // Signal regions
+    MuonSR1,
+    ElectronSR1,
+    ElectronMuonSR1,
+    MuonSR2,
+    ElectronSR2,
+    ElectronMuonSR2,
+    MuonSR3,
+    ElectronSR3,
+    ElectronMuonSR3,
+    MuonSR3L,
+    ElectronSR3L,
+    ElectronMuonSR3L,
+    MuonSR3BDT,
+    ElectronSR3BDT,
+    ElectronMuonSR3BDT,
 
-    // Control Regions (CR)
-    MuonCR1, ElectronCR1, ElectronMuonCR1,
-    MuonCR2, ElectronCR2, ElectronMuonCR2,
-    MuonCR3, ElectronCR3, ElectronMuonCR3,
-    MuonCR3BDT, ElectronCR3BDT, ElectronMuonCR3BDT,
-    MuonInvBJetCR1, ElectronInvBJetCR1, ElectronMuonInvBJetCR1,
-    MuonInvMETCR1, ElectronInvMETCR1, ElectronMuonInvMETCR1,
-
-    MuonInvBJetCR2, ElectronInvBJetCR2, ElectronMuonInvBJetCR2,
-    MuonInvMETCR2, ElectronInvMETCR2, ElectronMuonInvMETCR2,
-
-    MuonInvBJetCR3, ElectronInvBJetCR3, ElectronMuonInvBJetCR3,
-    MuonInvMETCR3, ElectronInvMETCR3, ElectronMuonInvMETCR3,
-
-    MuonInvBJetCR3BDT, ElectronInvBJetCR3BDT, ElectronMuonInvBJetCR3BDT,
-    MuonInvMETCR3BDT, ElectronInvMETCR3BDT, ElectronMuonInvMETCR3BDT,
+    // Control regions
+    MuonCR1,
+    ElectronCR1,
+    ElectronMuonCR1,
+    MuonCR2,
+    ElectronCR2,
+    ElectronMuonCR2,
+    MuonCR3,
+    ElectronCR3,
+    ElectronMuonCR3,
+    MuonCR3L,
+    ElectronCR3L,
+    ElectronMuonCR3L,
+    MuonCR3BDT,
+    ElectronCR3BDT,
+    ElectronMuonCR3BDT,
+    MuonInvBJetCR1,
+    ElectronInvBJetCR1,
+    ElectronMuonInvBJetCR1,
+    MuonInvMETCR1,
+    ElectronInvMETCR1,
+    ElectronMuonInvMETCR1,
+    MuonInvBJetCR2,
+    ElectronInvBJetCR2,
+    ElectronMuonInvBJetCR2,
+    MuonInvMETCR2,
+    ElectronInvMETCR2,
+    ElectronMuonInvMETCR2,
+    MuonInvBJetCR3,
+    ElectronInvBJetCR3,
+    ElectronMuonInvBJetCR3,
+    MuonInvBJetCR3L,
+    ElectronInvBJetCR3L,
+    ElectronMuonInvBJetCR3L,
+    MuonInvMETCR3,
+    ElectronInvMETCR3,
+    ElectronMuonInvMETCR3,
+    MuonInvMETCR3L,
+    ElectronInvMETCR3L,
+    ElectronMuonInvMETCR3L,
+    MuonInvBJetCR3BDT,
+    ElectronInvBJetCR3BDT,
+    ElectronMuonInvBJetCR3BDT,
+    MuonInvMETCR3BDT,
+    ElectronInvMETCR3BDT,
+    ElectronMuonInvMETCR3BDT,
 
     // General SR and CR
-    MuonSR, ElectronSR, ElectronMuonSR,
-    MuonCR, ElectronCR, ElectronMuonCR,
-    MuonSRBDT, ElectronSRBDT, ElectronMuonSRBDT,
-    MuonCRBDT, ElectronCRBDT, ElectronMuonCRBDT,
+    MuonSR,
+    ElectronSR,
+    ElectronMuonSR,
+    MuonCR,
+    ElectronCR,
+    ElectronMuonCR,
+    MuonSRBDT,
+    ElectronSRBDT,
+    ElectronMuonSRBDT,
+    MuonCRBDT,
+    ElectronCRBDT,
+    ElectronMuonCRBDT,
 
     // Simplified SR and CR
-    SR1, SR2, SR3, SR3BDT,
-    CR1, CR2, CR3, CR3BDT,
+    SR1,
+    SR2,
+    SR3,
+    SR3L,
+    SR3BDT,
+    CR1,
+    CR2,
+    CR3,
+    CR3L,
+    CR3BDT,
 
-    // Optimized Regions
-    MuonSROpt, ElectronSROpt, ElectronMuonSROpt,
-    MuonSRBDTOpt, ElectronSRBDTOpt, ElectronMuonSRBDTOpt,
+    // Optimized regions
+    MuonSROpt,
+    ElectronSROpt,
+    ElectronMuonSROpt,
+    MuonSRBDTOpt,
+    ElectronSRBDTOpt,
+    ElectronMuonSRBDTOpt,
 
-    // Preselection Categories
-    Presel, PreselSS, PreselOS,
+    // Preselection categories
+    Presel,
+    PreselSS,
+    PreselOS,
 
-    // Signal Categories
-    sigmm, sigee, sigem,
-    sigmm_17028, sigee_17028, sigem_17028,
+    // Signal categories
+    sigmm,
+    sigee,
+    sigem,
+    sigmm_17028,
+    sigee_17028,
+    sigem_17028,
 
-    // High and Low Mass Regions
-    ControlRegion, SignalRegion, SRLowMass, SRHighMass, CR,CRFull,CRLowMass,
+    // High- and low-mass regions
+    ControlRegion,
+    SignalRegion,
+    SRLowMass,
+    SRHighMass,
+    CR,
+    CRFull,
+    CRLowMass,
 
-    // Specific CR Regions
-    WGCR, ZGCR, WZCR, ZZCR, ZZVBFCR, WZBCR, WZVBFCR, WZVBFCR2, ZZCR2,
-    HMCR1, HMCR2, HMCR3, HMBDTCR3, HMNPCR, HMBCR, HM1JCR, PreselVBF,
+    // Specific control regions
+    WGCR,
+    ZGCR,
+    WZCR,
+    ZZCR,
+    ZZVBFCR,
+    WZBCR,
+    WZVBFCR,
+    WZVBFCR2,
+    ZZCR2,
+    HMCR1,
+    HMCR2,
+    HMCR3,
+    HMBDTCR3,
+    HMNPCR,
+    HMBCR,
+    HM1JCR,
+    PreselVBF,
 
-    // WW and Top Control Regions
-    WWNP1CR, WWNP2CR, WWNP3CR, WWCR,
-    ZAK8CR, ZCR, ZNPElCR, ZNPMuCR, TopCR, TopNPCR, TopAK8NPCR, TopNPCR2
-  };
-
+    // WW and top control regions
+    WWNP1CR,
+    WWNP2CR,
+    WWNP3CR,
+    WWCR,
+    ZAK8CR,
+    ZCR,
+    ZNPElCR,
+    ZNPMuCR,
+    TopCR,
+    TopNPCR,
+    TopAK8NPCR,
+    TopNPCR2
+};
 
   enum LeptonType
   {

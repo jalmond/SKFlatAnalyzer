@@ -1494,6 +1494,7 @@ bool HNL_RegionDefinitions::FillHighMassBJetCRPlots(HNL_LeptonCore::Channel chan
   }
 
   Fill_RegionPlots(param,"HNL_HighMassBJet_TwoLepton_CR"  ,  taus,JetColl,  AK8_JetColl,  leps, METv, nPV, w);
+  if(leps[1]->Pt() > 100)   Fill_RegionPlots(param,"HNL_HighMassBJet_HighPt_TwoLepton_CR"  ,  taus,JetColl,  AK8_JetColl,  leps, METv, nPV, w);
 
   return true;
 
